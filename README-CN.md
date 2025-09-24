@@ -87,13 +87,13 @@ curl -X POST http://localhost:3000/api/events/ingest \
   -H "Content-Type: application/json" \
   -d '{
     "type":"in",
-    "tag_uid":"TAG-DRV-3",
-    "name":"3號起子",
+    "tag_uid":"04:12:23:34:54:55",
+    "name":"No.3 Screw Driver",
     "qty":5,
-    "location":"綠色抽屜",
-    "epc":"EPC-ITEM-DRV3-001",
+    "location":"Green Drawer",
+    "epc":"E28069150000401F7AB90DBB",
     "uid":"04:A2:BC:12:34:56",
-    "location_epc":"EPC-LOC-DRWR-GREEN",
+    "location_epc":"E28069150000401F7AB929BB",
     "location_uid":"04:11:22:33:44:55"
   }'
 ```

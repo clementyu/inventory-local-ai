@@ -38,7 +38,6 @@ A minimal reference project combining **RFID/NFC inventory**, **local LLM with O
 
 ### 1) Install deps & model
 ```bash
-cd rfid-local-ai-starter
 cd server && npm i && cd ..
 
 ollama pull llama3.1:8b
@@ -60,6 +59,7 @@ cp server/.env.sample server/.env
 ### 3) Run API
 ```bash
 cd server
+npm i
 npm run dev     # or: node src/index.js
 ```
 Open: http://localhost:3000 (Debug Console at bottom).
@@ -73,23 +73,27 @@ Or add an item via API:
 ```bash
 curl -X POST http://localhost:3000/api/events/ingest   -H "Content-Type: application/json"   -d '{
     "type":"in",
-    "tag_uid":"TAG-DRV-3",
-    "name":"Screwdriver #3",
+    "tag_uid":"04:12:23:34:54:55",
+    "name":"No.3 Screw Driver",
     "qty":5,
     "location":"Green Drawer",
-    "epc":"EPC-ITEM-DRV3-001",
+    "epc":"E28069150000401F7AB90DBB",
     "uid":"04:A2:BC:12:34:56",
-    "location_epc":"EPC-LOC-DRWR-GREEN",
+    "location_epc":"E28069150000401F7AB929BB",
     "location_uid":"04:11:22:33:44:55"
   }'
 ```
 
+
 ### 5) ngrok (Non‑Docker)
+
 ```bash
 ngrok config add-authtoken <YOUR_TOKEN>
 ngrok http --scheme=https --domain=<your-fixed-domain> 3000
 # or: ngrok http 3000
 ```
+We are using the IM service,  `Line` , in this sample code. 
+Visit https://developers.line.biz/console and set up the webhook 
 Webhook URL: `https://<your-domain>/line/webhook`
 
 ---
@@ -155,18 +159,18 @@ curl -s "http://localhost:3000/api/expiring?days=7" | jq
 ```
 
 In/Out/Scan (all optional fields supported):
+The options of `type` are  `in | out | scan | inventory_in | inventory_out | fridge_in | fridge_out`
+
 ```bash
 curl -X POST http://localhost:3000/api/events/ingest   -H "Content-Type: application/json"   -d '{
-    "type":"in",   // in | out | scan | inventory_in | inventory_out | fridge_in | fridge_out
-    "tag_uid":"TAG-DRV-3",
-    "name":"Screwdriver #3",
-    "qty":3,
+    "type":"in",   
+    "tag_uid":"04:12:23:34:54:55",
+    "name":"No.3 Screw Driver",
+    "qty":5,
     "location":"Green Drawer",
-    "expiry_date":"2025-10-01",
-    "category":"tool",
-    "epc":"EPC-ITEM-DRV3-001",
+    "epc":"E28069150000401F7AB90DBB",
     "uid":"04:A2:BC:12:34:56",
-    "location_epc":"EPC-LOC-DRWR-GREEN",
+    "location_epc":"E28069150000401F7AB929BB",
     "location_uid":"04:11:22:33:44:55"
   }'
 ```
