@@ -1,0 +1,41 @@
+version: "3.8"
+services:
+  api:
+    build: ./server
+    container_name: rfid_local_ai_api
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DB_PATH=/app/data/app.db
+      - OLLAMA_HOST=${OLLAMA_HOST:-http://ollama:11434}
+      - LINE_CHANNEL_SECRET=${LINE_CHANNEL_SECRET:-}
+      - LINE_CHANNEL_ACCESS_TOKEN=${LINE_CHANNEL_ACCESS_TOKEN:-}
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
+      - ./server/.env:/app/.env:ro
+      - ./web:/web:ro
+    depends_on:
+      - ollama
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: rfid_local_ai_ollama
+    volumes:
+      - ./data/ollama:/root/.ollama
+    ports:
+      - "11434:11434"
+    restart: unless-stopped
+
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: rfid_local_ai_ngrok
+    restart: unless-stopped
+    environment:
+      - NGROK_AUTHTOKEN=${NGROK_AUTHTOKEN}
+    command: ["http", "--scheme=https", "--domain=${NGROK_DOMAIN}", "api:3000"]
+    depends_on:
+      - api
+    ports:
+      - "4040:4040"
